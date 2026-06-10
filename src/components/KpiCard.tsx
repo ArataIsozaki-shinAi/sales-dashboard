@@ -6,7 +6,7 @@ export function KpiCard({
 }: {
   label: string;
   value: string;
-  sub?: string;
+  sub?: React.ReactNode;
   subTone?: 'up' | 'down' | 'neutral';
 }) {
   const toneClass =
@@ -14,7 +14,7 @@ export function KpiCard({
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-bold tabular-nums tracking-tight">{value}</p>
+      <p className="mt-1 text-xl font-bold tabular-nums tracking-tight sm:text-2xl">{value}</p>
       {sub && <p className={`mt-1 text-xs font-medium ${toneClass}`}>{sub}</p>}
     </div>
   );

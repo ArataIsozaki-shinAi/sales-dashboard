@@ -161,7 +161,7 @@ export default function EntryPage() {
             <tr className="border-b border-slate-200 text-left text-xs text-slate-500">
               <th className="py-2 pr-2 font-medium">日付</th>
               <th className="py-2 pr-2 font-medium">商品</th>
-              <th className="py-2 pr-2 font-medium">カテゴリ</th>
+              <th className="hidden py-2 pr-2 font-medium sm:table-cell">カテゴリ</th>
               <th className="py-2 pr-2 text-right font-medium">数量</th>
               <th className="py-2 pr-2 text-right font-medium">金額</th>
               <th className="py-2" />
@@ -170,15 +170,18 @@ export default function EntryPage() {
           <tbody>
             {recent.map((r) => (
               <tr key={r.id} className="border-b border-slate-100 last:border-0">
-                <td className="py-2 pr-2 tabular-nums text-slate-500">{r.date}</td>
+                <td className="whitespace-nowrap py-2 pr-2 tabular-nums text-slate-500">
+                  <span className="sm:hidden">{r.date.slice(5).replace('-', '/')}</span>
+                  <span className="hidden sm:inline">{r.date}</span>
+                </td>
                 <td className="py-2 pr-2 font-medium">{r.product}</td>
-                <td className="py-2 pr-2 text-slate-500">{r.category}</td>
+                <td className="hidden whitespace-nowrap py-2 pr-2 text-slate-500 sm:table-cell">{r.category}</td>
                 <td className="py-2 pr-2 text-right tabular-nums">{r.quantity}</td>
-                <td className="py-2 pr-2 text-right tabular-nums">{yen(recordTotal(r))}</td>
+                <td className="whitespace-nowrap py-2 pr-2 text-right tabular-nums">{yen(recordTotal(r))}</td>
                 <td className="py-2 text-right">
                   <button
                     onClick={() => deleteRecord(r.id)}
-                    className="rounded px-2 py-1 text-xs text-rose-500 hover:bg-rose-50"
+                    className="whitespace-nowrap rounded px-2 py-1 text-xs text-rose-500 hover:bg-rose-50"
                   >
                     削除
                   </button>

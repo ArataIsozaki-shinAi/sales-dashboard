@@ -35,9 +35,13 @@ export default function DashboardPage() {
   const ranking = productRanking(records, 5);
 
   const momSub =
-    kpis.momRatio === null
-      ? undefined
-      : `前月比 ${kpis.momRatio >= 1 ? '+' : ''}${((kpis.momRatio - 1) * 100).toFixed(1)}%（月途中）`;
+    kpis.momRatio === null ? undefined : (
+      <>
+        前月比 {kpis.momRatio >= 1 ? '+' : ''}
+        {((kpis.momRatio - 1) * 100).toFixed(1)}%{' '}
+        <span className="inline-block">（月途中）</span>
+      </>
+    );
 
   return (
     <div className="space-y-4">

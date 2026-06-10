@@ -30,15 +30,15 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-slate-100 text-slate-900">
         <header className="border-b border-slate-200 bg-white">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-            <Link href="/" className="text-lg font-bold tracking-tight">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3 sm:px-4">
+            <Link href="/" className="whitespace-nowrap text-base font-bold tracking-tight sm:text-lg">
               📊 売上ダッシュボード
             </Link>
-            <nav className="flex gap-1 text-sm font-medium">
-              <Link href="/" className="rounded-md px-3 py-1.5 hover:bg-slate-100">
+            <nav className="flex shrink-0 gap-0.5 text-xs font-medium sm:gap-1 sm:text-sm">
+              <Link href="/" className="whitespace-nowrap rounded-md px-2 py-1.5 hover:bg-slate-100 sm:px-3">
                 ダッシュボード
               </Link>
-              <Link href="/entry" className="rounded-md px-3 py-1.5 hover:bg-slate-100">
+              <Link href="/entry" className="whitespace-nowrap rounded-md px-2 py-1.5 hover:bg-slate-100 sm:px-3">
                 売上入力
               </Link>
             </nav>
